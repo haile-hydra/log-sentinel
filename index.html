@@ -1,0 +1,263 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log Sentinel — ¿Alguien está intentando entrar en tu web?</title>
+<meta name="description" content="Pega o arrastra el registro de tu web y te lo explicamos en palabras simples: semáforo verde, amarillo o rojo. Todo en tu navegador, nada se envía.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(800px 420px at 85% -5%,#00ff8833,transparent),linear-gradient(180deg,#04140c,#020a06);color:#eafff2;margin:0;padding:20px;line-height:1.55}
+main{max-width:940px;margin:auto}h1{color:#00ff88;text-shadow:0 0 18px #00ff8866;margin:.2em 0;font-size:2.2rem}
+.sub{color:#b9e6cc;max-width:760px}.brand{color:#ff2a2a;font-weight:800;letter-spacing:.08em}
+.mascot{display:flex;gap:14px;align-items:center;background:#06281a;border:2px solid #00ff8866;border-radius:18px;padding:12px 16px;margin:14px 0;font-weight:700}
+.mascot .face{font-size:44px;line-height:1}
+.card{background:#06281a;border:1px solid #00ff8844;border-radius:16px;padding:18px;margin:14px 0}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.pasos .card{margin:0}
+small{color:#b9e6cc}
+.drop{border:3px dashed #00ff8888;border-radius:16px;padding:22px;text-align:center;background:#03170e;transition:.15s}
+.drop.over{border-color:#ff2a2a;background:#1a0505}
+textarea{width:100%;min-height:150px;background:#020a06;color:#a7ffd0;border:2px solid #00ff88;border-radius:14px;padding:12px;font-family:ui-monospace,monospace;margin-top:12px}
+button{background:#ff2a2a;color:#fff;border:0;padding:13px 20px;border-radius:12px;cursor:pointer;margin:10px 8px 10px 0;font-size:16px;font-weight:800;min-height:52px}
+button.sec{background:#0a3d24;color:#00ff88;border:2px solid #00ff88}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.semaforo{display:flex;gap:16px;align-items:center}.luz{font-size:56px;line-height:1}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:800;font-size:13px;color:#04140c}
+.pill.alta{background:#ff5252}.pill.media{background:#ffb020}.pill.baja{background:#00ff88}
+details{margin-top:10px}summary{cursor:pointer;color:#7dffb8}
+code{word-break:break-all;background:#020a06;padding:8px;border-radius:8px;display:block;margin-top:8px;font-size:13px;color:#a7ffd0}
+.quehacer{background:#0a3d24;border-left:5px solid #00ff88;padding:10px 14px;border-radius:10px;margin-top:10px}
+.guia summary{font-weight:800;font-size:1.05rem;color:#00ff88}
+.guia ol{margin:.5em 0;padding-left:1.4em}
+footer{color:#8fc7a8;font-size:.9rem;margin:24px 0}
+</style></head><body><main>
+<p class="brand">☠ HAILE HYDRA</p>
+<h1>🛡️ Log Sentinel</h1>
+<p class="sub"><b>¿Alguien está intentando entrar en tu web o tu servidor?</b> Tu web guarda un diario de visitas y intentos: eso es el «registro» o <i>log</i>. Pégalo o arrástralo aquí y te lo explicamos en palabras simples, con semáforo. <b>Todo ocurre en tu navegador: nada se envía a ningún sitio.</b></p>
+<div class="mascot"><div class="face" aria-hidden="true">🦎</div><div>Soy <b>Centi</b>, el centinela. No hace falta que sepas de informática: pulsa «Ver un ejemplo» y mira cómo trabajo, o sigue la guía de abajo para encontrar tu registro.</div></div>
+
+<div class="pasos">
+ <div class="card"><b>1. Consigue tu registro</b><br><small>En la guía de abajo te decimos dónde está, según tu caso. Es un archivo de texto, normalmente <b>.log</b> o <b>.txt</b>.</small></div>
+ <div class="card"><b>2. Arrástralo o pégalo</b><br><small>Arrastra el archivo a la caja, elígelo con el botón, o pega el texto.</small></div>
+ <div class="card"><b>3. Lee el semáforo</b><br><small>🟢 Verde tranquilo · 🟡 Amarillo vigila · 🔴 Rojo actúa hoy.</small></div>
+</div>
+
+<section class="card guia" aria-label="Guía para encontrar tu registro">
+<h2 style="margin-top:0">📍 ¿Dónde está mi registro?</h2>
+<details><summary>Tengo una web en WordPress</summary>
+<ol>
+<li>Entra en el panel de tu alojamiento (hosting), el sitio donde pagas tu web: Hostinger, Ionos, Raiola, Dinahosting…</li>
+<li>Busca una sección llamada <b>«Registros»</b>, <b>«Logs»</b> o <b>«Errores»</b>. En cPanel está en <b>Métricas → Errores</b> y en <b>Archivos → Administrador de archivos → carpeta <i>logs</i></b>.</li>
+<li>Descarga el archivo más reciente que acabe en <b>.log</b>.</li>
+<li>Arrástralo a la caja de abajo. Ya está, no tienes que abrirlo ni entenderlo.</li>
+</ol>
+<p><small>¿No encuentras la sección? Escribe a tu alojamiento: «¿Dónde descargo el registro de accesos de mi web?» Te lo dicen en un minuto.</small></p></details>
+<details><summary>Tengo una tienda online</summary>
+<ol>
+<li>Si tu tienda es <b>WooCommerce</b> (WordPress), sigue los pasos de WordPress de arriba.</li>
+<li>Si es <b>PrestaShop</b>, entra en tu panel → <b>Parámetros avanzados → Registros</b>, y exporta la lista.</li>
+<li>Si es <b>Shopify</b>, no tienes registro descargable: Shopify lo vigila por ti. Si ves pedidos o accesos raros, contacta con su soporte y activa la verificación en dos pasos hoy.</li>
+</ol></details>
+<details><summary>Tengo un servidor o alguien me lo gestiona</summary>
+<ol>
+<li>Pide a tu técnico o a tu empresa de alojamiento: <b>«el registro de accesos y el de errores de los últimos 7 días»</b>, en archivo .log o .txt.</li>
+<li>Si el servidor es tuyo y es Linux, el registro de entradas está en <b>/var/log/auth.log</b> y el de la web en <b>/var/log/apache2/</b> o <b>/var/log/nginx/</b>.</li>
+<li>Arrástralo aquí. Si sale rojo, reenvía esta página y el archivo a tu técnico el mismo día.</li>
+</ol></details>
+<details><summary>No tengo nada de eso, solo quiero ver cómo funciona</summary>
+<p>Pulsa <b>«Ver un ejemplo»</b> aquí abajo. Te enseñamos un registro inventado con un ataque de verdad, para que veas el semáforo en rojo y cómo explicamos cada aviso.</p></details>
+</section>
+
+<div class="drop" id="drop">
+<b>📂 Arrastra aquí tu archivo .log o .txt</b><br>
+<small>o elígelo con el botón · se lee en tu navegador, no se sube a ningún sitio</small><br>
+<input type="file" id="file" accept=".log,.txt,text/plain" aria-label="Elegir archivo de registro">
+</div>
+<textarea id="log" aria-label="Pega aquí tu registro" placeholder="…o pega aquí el texto de tu registro. ¿No tienes ninguno? Pulsa «Ver un ejemplo»."></textarea>
+<div>
+<button id="sample" class="sec">▶ Ver un ejemplo</button>
+<button id="run">🔍 Analizar</button>
+<button id="clear" class="sec">Borrar</button>
+</div>
+<section id="out" aria-live="polite"></section>
+<footer>Log Sentinel de Haile Hydra · Análisis en tu navegador, sin enviar datos · Esto es una primera revisión, no sustituye a un técnico si sale rojo.<br>Algunas reglas están adaptadas de <b>SigmaHQ/sigma</b> (licencia DRL 1.1); el autor de cada regla aparece en «Ver la línea técnica» de cada aviso.</footer>
+</main>
+<script>
+const RULES=[
+ {id:'login-after-brute',sev:'alta',label:'¡Entraron después de muchos intentos fallidos!',re:null,
+  que:'Una misma dirección falló muchas veces al entrar… y después consiguió entrar.',
+  importa:'Es la señal más seria: puede que hayan adivinado la contraseña y estén dentro.',
+  hacer:'Cambia la contraseña ahora mismo, activa la verificación en dos pasos y avisa a tu técnico hoy. Revisa si hay usuarios o cambios que no reconozcas.'},
+ {id:'bruta',sev:'alta',label:'Ataque de fuerza bruta probable',re:null,
+  que:'Hubo muchos intentos fallidos de entrar seguidos, típico de un robot probando miles de contraseñas.',
+  importa:'Si tu contraseña es corta o común, tarde o temprano puede acertarla.',
+  hacer:'Cambia la contraseña por una larga, activa la verificación en dos pasos y, si puedes, bloquea la dirección que ataca.'},
+ {id:'login',sev:'media',label:'Alguien falló al entrar',re:/failed password|authentication failure|login failed|invalid user|failed login/i,
+  que:'Alguien escribió una contraseña incorrecta intentando entrar, o probó un usuario que no existe.',
+  importa:'Una o dos veces puede ser un despiste. Muchas seguidas suele ser un robot probando contraseñas.',
+  hacer:'Si no fuiste tú, cambia la contraseña por una larga y activa la verificación en dos pasos.'},
+ {id:'wp-brute',sev:'alta',label:'Están atacando la puerta de tu WordPress',re:/(POST|GET)\s+\/(wp-login\.php|xmlrpc\.php)/i,
+  que:'Están golpeando la página de acceso de WordPress una y otra vez, probando contraseñas.',
+  importa:'Es el ataque más común contra webs pequeñas. Si tu contraseña es débil, entrarán.',
+  hacer:'Contraseña larga y única, verificación en dos pasos, y pide a tu alojamiento que limite los intentos de acceso.'},
+ {id:'sqli',sev:'alta',not404:true,sigma:{title:'SQL Injection Strings In URI',author:'Saw Win Naung, Nasreddine Bencherchali (Nextron Systems), Thurein Oo (Yoma Bank)',path:'rules/web/webserver_generic/web_sql_injection_in_access_logs.yml'},label:'Intentaron robar datos de la base de datos',re:/union(\s|%20)+(all(\s|%20)+)?select|'\s*or\s+1\s*=\s*1|or(\s|%20)1=1#|drop\s+table|information_schema|group_concat\s*\(|concat_ws\s*\(|select(\s|%20)(database|version)\s*\(|@@version|sleep\s*\(|benchmark\s*\(/i,
+  que:'Alguien envió un truco en la dirección web para intentar sacar información guardada, como contraseñas o datos de clientes.',
+  importa:'Si funcionó, pudieron copiar datos privados sin que se note.',
+  hacer:'Avisa a quien hizo tu web hoy mismo y pide que revise si hay datos robados y que cierre ese agujero.'},
+ {id:'xss',sev:'alta',not404:true,sigma:{title:'Cross Site Scripting Strings',author:'Saw Win Naung, Nasreddine Bencherchali',path:'rules/web/webserver_generic/web_xss_in_access_logs.yml'},label:'Intentaron meter código en tu web',re:/<script|%3cscript|<(iframe|svg)\s|%3c(iframe|svg)|onerror\s*=|onload\s*=|onmouseover\s*=|javascript:|document\.(cookie|domain)/i,
+  que:'Alguien intentó esconder un programa en tu página para que se ejecute en el navegador de tus visitas.',
+  importa:'Podría robar sesiones o engañar a tus clientes haciéndose pasar por ti.',
+  hacer:'Avisa a quien hizo tu web y pide que revise formularios y comentarios donde la gente escribe texto.'},
+ {id:'traversal',sev:'alta',sigma:{title:'Path Traversal Exploitation Attempts',author:'Subhash Popuri (@pbssubhash), Florian Roth (Nextron Systems), Thurein Oo, Nasreddine Bencherchali (Nextron Systems)',path:'rules/web/webserver_generic/web_path_traversal_exploitation_attempt.yml'},label:'Intentaron leer archivos secretos del servidor',re:/(\.\.(\/|%2f|\\|%5c|%252f|%c0%af)){2,}|\.\.(\/|%2f|\\|%5c)(etc|windows|boot\.ini|win\.ini)|\.\.\/\.\.\/\.\.\/etc\/|%252e%252e%252f|\/etc\/passwd|php:\/\/filter/i,
+  que:'Alguien intentó salir de la carpeta de tu web para leer archivos internos del servidor, como las contraseñas del sistema.',
+  importa:'Si lo consiguen, pueden hacerse con el control total.',
+  hacer:'Avisa a tu técnico o alojamiento hoy y pide que confirme que esos intentos fueron rechazados.'},
+ {id:'log4shell',sev:'alta',label:'Intento de ataque Log4Shell (muy serio)',re:/\$\{jndi:/i,
+  que:'Aparece el truco «${jndi:…}», de un ataque famoso que permite tomar el control de servidores sin contraseña.',
+  importa:'Si tu servidor usa esa pieza antigua sin actualizar, pudieron entrar sin dejar rastro claro.',
+  hacer:'Trátalo como emergencia: avisa a tu técnico hoy y pide que confirme que todo está actualizado.'},
+ {id:'cmdinj',sev:'alta',label:'Intentaron dar órdenes a tu servidor',re:/;\s*(cat|wget|curl|bash|sh)\b|\$\((whoami|id|cat)\)|`(whoami|id)`/i,
+  que:'Alguien intentó que tu servidor ejecutara órdenes suyas, como descargar programas o leer archivos.',
+  importa:'Si funcionó, el servidor puede estar bajo su control.',
+  hacer:'Avisa a tu técnico hoy. No borres nada: el registro es la prueba de lo que pasó.'},
+ {id:'webshell',sev:'alta',label:'Buscaron o usaron una puerta trasera',re:/c99\.php|r57\.php|wso\.php|eval\s*\(\s*base64_decode|shell\.php|backdoor/i,
+  que:'Aparecen nombres de «puertas traseras»: archivos que los atacantes esconden para volver cuando quieran.',
+  importa:'Si ese archivo existe en tu web, ya entraron antes y pueden volver.',
+  hacer:'Emergencia: avisa a tu técnico o alojamiento hoy y pide una limpieza completa de la web.'},
+ {id:'sensitive',sev:'media',label:'Buscaron archivos secretos (.env, copias…)',re:/\.env\b|wp-config\.php|\.sql\b|backup\.(zip|tar|gz)|phpmyadmin|server-status/i,
+  que:'Alguien pidió archivos que nunca deberían ser públicos: claves, copias de seguridad o paneles internos.',
+  importa:'Es exploración típica de robot. Si alguno respondió «sí», tus claves pueden estar expuestas.',
+  hacer:'Pide a tu alojamiento que confirme que esos archivos no se pueden descargar desde internet.'},
+ {id:'scan404',sev:'media',label:'Están probando puertas que no existen (muchos 404)',re:null,
+  que:'Una misma dirección pidió muchas páginas que no existen. Es un robot buscando una puerta olvidada: un panel viejo, una copia, un archivo expuesto.',
+  importa:'Es el paso previo típico antes de un ataque: buscan el punto débil.',
+  hacer:'Mantén todo actualizado, borra lo que no uses y vigila si se repite cada día.'},
+ {id:'scanner',sev:'media',sigma:{title:'Suspicious User-Agents Related To Recon Tools',author:'Nasreddine Bencherchali (Nextron Systems), Tim Shelton',path:'rules/web/webserver_generic/web_susp_useragents.yml'},label:'Pasó una herramienta de exploración conocida',re:/nmap|nikto|sqlmap|masscan|zgrab|dirbuster|gobuster|feroxbuster|wpscan|wfuzz|whatweb|commix|recon-ng|hydra|UFW BLOCK|port scan/i,
+  que:'El registro nombra una herramienta que se usa para explorar servidores en busca de fallos.',
+  importa:'No siempre es un ataque: a veces es tu propio alojamiento revisando. Pero conviene saber quién fue.',
+  hacer:'Si no reconoces esa visita, coméntalo con tu alojamiento y mantén todo actualizado.'},
+ {id:'clear-log',sev:'alta',sigma:{title:'Commands to Clear or Remove the Syslog - Builtin',author:'Max Altgelt (Nextron Systems)',path:'rules/linux/builtin/lnx_clear_syslog.yml'},
+  label:'Alguien intentó borrar el diario (las pruebas)',
+  re:/(rm|mv|truncate|shred)\b[^\n]*\/var\/log\/(syslog|auth\.log|messages)|>\s*\/var\/log\/(syslog|auth\.log|messages)/i,
+  que:'Aparece una orden para borrar o vaciar el registro del servidor. Es lo que hace un atacante para que no quede rastro de su visita.',
+  importa:'Nadie borra el diario por casualidad: suele significar que ya estaban dentro y querían esconderlo.',
+  hacer:'Trátalo como emergencia: guarda una copia de este registro fuera del servidor y avisa a tu técnico hoy.'},
+ {id:'priv',sev:'alta',sigma:{title:'Privileged User Has Been Created',author:'Pawel Mazur',path:'rules/linux/builtin/lnx_privileged_user_creation.yml'},label:'Alguien se hizo administrador',re:/new user:.*(UID=0,|GID=(0|10|27),)|sudo:.*COMMAND=|chmod \+s|su:.*session opened for user root|added to group (sudo|wheel|root)/i,
+  que:'Una cuenta consiguió permisos totales de administrador o se creó un usuario nuevo.',
+  importa:'Con permisos totales se puede ver, cambiar o borrar todo.',
+  hacer:'Si no fuiste tú ni tu equipo, trátalo como emergencia: cambia contraseñas y pide ayuda técnica hoy.'},
+ {id:'spray',sev:'alta',re:null,sigma:{title:'Password Spray Activity',author:"Mark Morowczynski '@markmorow', Gloria Lee, '@gleeiamglo'",path:'rules/cloud/azure/identity_protection/azure_identity_protection_password_spray.yml'},
+  label:'Están probando una contraseña común en muchas cuentas',
+  que:'Una misma dirección falló al entrar en muchas cuentas distintas, una o dos veces en cada una. Se llama «password spraying»: prueban contraseñas típicas («123456», el nombre de la empresa…) en todas las cuentas, para no bloquear ninguna.',
+  importa:'Es más silencioso que la fuerza bruta y funciona si alguien usa una contraseña común o repetida.',
+  hacer:'Avisa a tu equipo hoy: contraseñas largas y únicas para todos y verificación en dos pasos. Revisa si alguna de esas cuentas consiguió entrar después.'},
+ {id:'source-code',sev:'media',sigma:{title:'Source Code Enumeration Detection by Keyword',author:'James Ahearn',path:'rules/web/webserver_generic/web_source_code_enumeration.yml'},
+  label:'Buscaron el código fuente de tu web (.git)',
+  re:/\.git\//i,
+  que:'Alguien pidió la carpeta «.git», donde los programadores guardan el historial del código. Ahí pueden estar claves y contraseñas antiguas.',
+  importa:'Si esa carpeta se puede descargar, pueden leer tu código y encontrar claves para entrar.',
+  hacer:'Pide a tu alojamiento que confirme que «.git» no se puede abrir desde internet. Si respondió 200, cambia las claves de la web.'},
+ {id:'regeorg',sev:'alta',sigma:{title:'Webshell ReGeorg Detection Via Web Logs',author:'Cian Heasley',path:'rules/web/webserver_generic/web_webshell_regeorg.yml'},
+  label:'Usaron un túnel escondido en tu web (ReGeorg)',
+  re:/POST\s+\S*[?&](cmd=(read|connect|disconnect|forward)|connect&target)/i,
+  que:'Aparecen órdenes típicas de «ReGeorg», una puerta trasera que convierte tu web en un túnel para llegar a otros ordenadores de la red.',
+  importa:'Si ese archivo existe, ya entraron antes y están usando tu servidor como puente.',
+  hacer:'Emergencia: avisa a tu técnico o alojamiento hoy y pide una limpieza completa. No borres el registro.'},
+ {id:'ssti',sev:'alta',not404:true,sigma:{title:'Server Side Template Injection Strings',author:'Nasreddine Bencherchali (Nextron Systems)',path:'rules/web/webserver_generic/web_ssti_in_access_logs.yml'},
+  label:'Intentaron que tu web ejecutara órdenes (plantillas)',
+  re:/=(\{\{|%7b%7b|\$\{|%24%7b|<%=|%3c%25=)|freemarker\.template\.utility\.Execute/i,
+  que:'Alguien envió trucos como «{{7*7}}» en la dirección web, para ver si tu web los calcula y acaba ejecutando órdenes suyas.',
+  importa:'Si funciona, pueden llegar a controlar el servidor sin contraseña.',
+  hacer:'Avisa a quien hizo tu web hoy y pide que revise formularios y buscadores internos.'},
+];
+const SIGMA_RULES=RULES.filter(r=>r.sigma).map(r=>({id:r.id,title:r.sigma.title,author:r.sigma.author,path:r.sigma.path}));
+const IP_RE=/\b(?:\d{1,3}\.){3}\d{1,3}\b/;
+function ipOf(line){const m=line.match(IP_RE);return m?m[0]:''}
+function analyze(text){
+ const lines=String(text||'').split(/\r?\n/).filter(l=>l.trim().length);
+ const hits=[];const failedByIp={};const failedUsersByIp={};const okIps=new Set();const notFoundByIp={};let failed=0;
+ lines.forEach((line,i)=>{
+  const ip=ipOf(line);
+  if(/accepted (password|publickey)|session opened for user|login successful|POST \/wp-login\.php.*\s302/i.test(line)&&ip)okIps.add(ip);
+  if(/failed password|authentication failure|login failed|invalid user|failed login/i.test(line)){failed++;if(ip){failedByIp[ip]=(failedByIp[ip]||0)+1;
+   const um=line.match(/failed password for (?:invalid user )?(\S+) from/i)||line.match(/invalid user (\S+) from/i);
+   if(um){(failedUsersByIp[ip]=failedUsersByIp[ip]||new Set()).add(um[1].toLowerCase());}}}
+  if(/\s404\s/.test(line)&&ip)notFoundByIp[ip]=(notFoundByIp[ip]||0)+1;
+  for(const r of RULES){if(r.re&&r.re.test(line)){
+   if(r.not404&&/\s404\s/.test(line))continue;
+   hits.push({line:i+1,sev:r.sev,id:r.id,label:r.label,que:r.que,importa:r.importa,hacer:r.hacer,sigma:r.sigma||null,text:line.slice(0,220)});break;}}
+ });
+ const bruteIps=Object.entries(failedByIp).filter(([,n])=>n>=5);
+ const entered=bruteIps.filter(([ip])=>okIps.has(ip));
+ if(entered.length){const r=RULES[0];
+  hits.unshift({line:0,sev:'alta',id:r.id,label:r.label,que:r.que,importa:r.importa,hacer:r.hacer,
+   text:'La dirección '+entered[0][0]+' falló '+entered[0][1]+' veces y después consiguió entrar'});}
+ else if(failed>=5){const r=RULES.find(x=>x.id==='bruta');
+  hits.unshift({line:0,sev:'alta',id:'bruta',label:r.label,que:r.que,importa:r.importa,hacer:r.hacer,
+   text:failed+' intentos fallidos de entrar detectados'+(bruteIps.length?' (la dirección '+bruteIps[0][0]+' hizo '+bruteIps[0][1]+')':'')});}
+ const scanIps=Object.entries(notFoundByIp).filter(([,n])=>n>=15);
+ if(scanIps.length){const r=RULES.find(x=>x.id==='scan404');
+  hits.push({line:0,sev:'media',id:r.id,label:r.label,que:r.que,importa:r.importa,hacer:r.hacer,
+   text:'La dirección '+scanIps[0][0]+' pidió '+scanIps[0][1]+' páginas que no existen (error 404)'});}
+ const sprayIps=Object.entries(failedUsersByIp).filter(([,u])=>u.size>=5);
+ if(sprayIps.length){const r=RULES.find(x=>x.id==='spray');
+  hits.unshift({line:0,sev:'alta',id:r.id,label:r.label,que:r.que,importa:r.importa,hacer:r.hacer,sigma:r.sigma,
+   text:'La dirección '+sprayIps[0][0]+' falló al entrar en '+sprayIps[0][1].size+' cuentas distintas: '+[...sprayIps[0][1]].slice(0,8).join(', ')});}
+ const score=Math.min(100,hits.reduce((a,h)=>a+(h.sev==='alta'?30:h.sev==='media'?15:5),0));
+ const level=!hits.length?'VERDE':score>=60?'ROJO':score>=25?'AMARILLO':'VERDE';
+ const counts={alta:hits.filter(h=>h.sev==='alta').length,media:hits.filter(h=>h.sev==='media').length};
+ return{hits,score,level,counts,totalLines:lines.length};
+}
+function resumen(r){
+ if(!r.hits.length)return{emoji:'🟢',titulo:'Todo tranquilo',texto:'No encontramos señales de ataque en este registro. Sigue con contraseñas largas, verificación en dos pasos y todo actualizado.'};
+ if(r.level==='ROJO')return{emoji:'🔴',titulo:'Actúa hoy',texto:'Encontramos señales serias de ataque. Lee cada aviso y sigue el paso «Qué hacer». Si no tienes técnico, busca uno hoy y enséñale esta página.'};
+ if(r.level==='AMARILLO')return{emoji:'🟡',titulo:'Vigila esto',texto:'Hay señales que conviene vigilar. No es emergencia, pero no lo dejes pasar: revisa el paso «Qué hacer» de cada aviso.'};
+ return{emoji:'🟢',titulo:'Casi todo tranquilo',texto:'Solo señales menores. Échales un vistazo cuando puedas.'};
+}
+const EJEMPLO=[
+ '203.0.113.7 - - [26/Dec/2026:03:12:01 +0100] "GET / HTTP/1.1" 200 5123 "-" "Mozilla/5.0"',
+ '198.51.100.23 - - [26/Dec/2026:03:14:44 +0100] "POST /wp-login.php HTTP/1.1" 200 1450 "-" "python-requests/2.31"',
+ 'Dec 26 03:15:02 servidor sshd[2211]: Failed password for root from 198.51.100.23 port 51234 ssh2',
+ 'Dec 26 03:15:05 servidor sshd[2211]: Failed password for admin from 198.51.100.23 port 51235 ssh2',
+ 'Dec 26 03:15:08 servidor sshd[2211]: Failed password for admin from 198.51.100.23 port 51236 ssh2',
+ 'Dec 26 03:15:11 servidor sshd[2211]: Failed password for admin from 198.51.100.23 port 51237 ssh2',
+ 'Dec 26 03:15:14 servidor sshd[2211]: Failed password for admin from 198.51.100.23 port 51238 ssh2',
+ 'Dec 26 03:15:20 servidor sshd[2211]: Accepted password for admin from 198.51.100.23 port 51240 ssh2',
+ '198.51.100.23 - - [26/Dec/2026:03:16:01 +0100] "GET /producto?id=1 UNION SELECT password FROM users HTTP/1.1" 200 890 "-" "sqlmap/1.7"',
+ '198.51.100.23 - - [26/Dec/2026:03:16:20 +0100] "GET /.env HTTP/1.1" 404 153 "-" "Mozilla/5.0"',
+ '198.51.100.23 - - [26/Dec/2026:03:17:02 +0100] "GET /.git/config HTTP/1.1" 200 312 "-" "Mozilla/5.0"',
+ '198.51.100.23 - - [26/Dec/2026:03:17:30 +0100] "GET /buscar?q={{7*7}} HTTP/1.1" 200 640 "-" "Mozilla/5.0"',
+ '198.51.100.23 - - [26/Dec/2026:03:18:01 +0100] "GET /wp-admin/ HTTP/1.1" 200 900 "-" "WPScan v3.8"',
+ '203.0.113.7 - - [26/Dec/2026:09:02:10 +0100] "GET /contacto HTTP/1.1" 200 4310 "-" "Mozilla/5.0"'
+].join('\n');
+if(typeof module!=='undefined')module.exports={analyze,RULES,resumen,EJEMPLO,SIGMA_RULES};
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function analizar(){
+  if(!$('log').value.trim()){$('out').innerHTML='<div class="card"><b>Primero arrastra tu archivo, pega tu registro</b> o pulsa «Ver un ejemplo» para ver cómo funciona.</div>';return;}
+  const r=analyze($('log').value),s=resumen(r);
+  let html='<div class="card semaforo"><div class="luz">'+s.emoji+'</div><div><h2 style="margin:0">'+s.titulo+'</h2><p style="margin:4px 0">'+s.texto+'</p>'+
+   '<small>Revisamos '+r.totalLines+' líneas · '+r.hits.length+' avisos ('+r.counts.alta+' graves, '+r.counts.media+' de vigilancia) · Riesgo '+r.score+'/100</small></div></div>';
+  html+=r.hits.map(h=>'<div class="card"><span class="pill '+h.sev+'">'+(h.sev==='alta'?'GRAVE':'VIGILA')+'</span> <b>'+esc(h.label)+'</b>'+
+   '<p><b>Qué pasó:</b> '+esc(h.que)+'</p><p><b>Por qué importa:</b> '+esc(h.importa)+'</p>'+
+   '<div class="quehacer"><b>✅ Qué hacer:</b> '+esc(h.hacer)+'</div>'+
+   '<details><summary>Ver la línea técnica'+(h.line?' (línea '+h.line+')':'')+'</summary><code>'+esc(h.text)+'</code>'+
+   (h.sigma?'<small>Regla adaptada de Sigma: «'+esc(h.sigma.title)+'» — '+esc(h.sigma.author)+' (SigmaHQ/sigma, licencia DRL 1.1)</small>':'')+
+   '</details></div>').join('');
+  $('out').innerHTML=html;
+  $('out').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function leerArchivo(f){
+  if(!f)return;
+  if(f.size>5*1024*1024){$('out').innerHTML='<div class="card">Ese archivo es muy grande (más de 5 MB). Pide a tu alojamiento solo los últimos días.</div>';return;}
+  f.text().then(t=>{$('log').value=t;analizar();}).catch(()=>{$('out').innerHTML='<div class="card">No pudimos leer ese archivo. Prueba pegando el texto directamente.</div>';});
+ }
+ if(/[?&]ejemplo=1/.test(location.search)){$('log').value=EJEMPLO;analizar();}
+ $('sample').onclick=()=>{$('log').value=EJEMPLO;analizar();};
+ $('clear').onclick=()=>{$('log').value='';$('out').innerHTML='';$('log').focus();};
+ $('file').onchange=e=>leerArchivo(e.target.files[0]);
+ $('run').onclick=analizar;
+ const drop=$('drop');
+ ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+ ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+ drop.addEventListener('drop',e=>leerArchivo(e.dataTransfer.files[0]));
+ document.addEventListener('dragover',e=>e.preventDefault());
+ document.addEventListener('drop',e=>e.preventDefault());
+}
+</script></body></html>
